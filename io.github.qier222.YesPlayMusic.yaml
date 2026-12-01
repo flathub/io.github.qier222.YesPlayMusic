@@ -132,10 +132,10 @@ modules:
       no-debuginfo: true
     build-commands:
       - install -dm755 /app/yesplaymusic
-      - cp -a YesPlayMusic-*-linux-*/. /app/yesplaymusic/
+      - cp -a yesplaymusic yesplaymusic-web-sign-in lib data /app/yesplaymusic/
       - chmod 755 /app/yesplaymusic/yesplaymusic /app/yesplaymusic/yesplaymusic-web-sign-in
-      - install -Dm644 /app/yesplaymusic/yesplaymusic.desktop -t /app/share/applications
-      - install -Dm644 /app/yesplaymusic/yesplaymusic.png -t /app/share/icons/hicolor/512x512/apps
+      - install -Dm644 yesplaymusic.desktop -t /app/share/applications
+      - install -Dm644 yesplaymusic.png -t /app/share/icons/hicolor/512x512/apps
       - desktop-file-edit --set-key="Exec" --set-value="yesplaymusic %U" /app/share/applications/yesplaymusic.desktop
       - install -Dm644 io.github.qier222.YesPlayMusic.metainfo.xml -t /app/share/metainfo
       - install -Dm755 yesplaymusic.sh /app/bin/yesplaymusic
