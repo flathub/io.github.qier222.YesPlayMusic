@@ -2,33 +2,62 @@
 <component type="desktop-application">
   <id>io.github.qier222.YesPlayMusic</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>MIT</project_license>
+  <project_license>GPL-3.0-only</project_license>
   <developer id="io.github.qier222">
     <name>qier222</name>
   </developer>
   <name>YesPlayMusic</name>
-  <summary>A High Appearance Third-Party Netease CloudMusic Player</summary>
-  <summary xml:lang="zh_CN">高颜值的第三方网易云音乐播放器</summary>
+  <summary>A good-looking desktop music player, with music sources provided by plugins</summary>
+  <summary xml:lang="zh_CN">高颜值的桌面音乐播放器，音乐源由插件提供</summary>
   <recommends>
     <control>pointing</control>
     <control>keyboard</control>
     <control>touch</control>
   </recommends>
   <description>
-    <p>A High Appearance Third-Party Netease CloudMusic Player. Support many convenient features.</p>
-    <p xml:lang="zh_CN">高颜值的第三方网易云音乐播放器，支持各种各样的方便的特性</p>
+    <p>YesPlayMusic is a desktop music player with a plugin system. Online sources such as NetEase CloudMusic are provided by plugins; it also plays your local music library with gapless playback, volume normalization, an equalizer, synced lyrics and system media-key integration (MPRIS).</p>
+    <p xml:lang="zh_CN">YesPlayMusic 是一款带有插件系统的桌面音乐播放器。网易云音乐等在线音源由插件提供；它还能播放你的本地音乐库，支持无缝播放、音量标准化、均衡器、同步歌词以及系统媒体键集成（MPRIS）。/p>
   </description>
   <url type="homepage">https://github.com/qier222/YesPlayMusic</url>
   <url type="bugtracker">https://github.com/qier222/YesPlayMusic/issues</url>
   <screenshots>
     <screenshot type="default">
-      <caption>YesPlayMusic's Library Page</caption>
-      <image>https://raw.githubusercontent.com/qier222/YesPlayMusic/1.x/images/library.png</image>
+      <caption>Library</caption>
+      <caption xml:lang="zh_CN">音乐库</caption>
+      <image>https://raw.githubusercontent.com/qier222/YesPlayMusic/main/docs/screenshots/en/library_bcb62.webp</image>
+    </screenshot>
+    <screenshot>
+      <caption>Now playing with lyrics</caption>
+      <caption xml:lang="zh_CN">正在播放</caption>
+      <image>https://raw.githubusercontent.com/qier222/YesPlayMusic/main/docs/screenshots/en/now-playing_5f60c.webp</image>
+    </screenshot>
+    <screenshot>
+      <caption>Album</caption>
+      <caption xml:lang="zh_CN">专辑</caption>
+      <image>https://raw.githubusercontent.com/qier222/YesPlayMusic/main/docs/screenshots/en/album_e416f.webp</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="3.1.1" date="2026-12-02">
+      <description>
+        <p>The first Flathub release of the all-new Flutter-based YesPlayMusic 3.x.</p>
+        <ul>
+          <li>Gapless playback, volume normalization, sleep timer and a 10-band equalizer</li>
+          <li>Linux system integration: MPRIS media session, media keys, track-change notifications</li>
+          <li>Plugin system: online sources, Last.fm/ListenBrainz scrobbling, Discord presence, WebDAV playback and web sign-in</li>
+          <li>Local music library improvements, custom shortcuts, cache management</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.0" date="2026-11-23">
+      <description>
+        <p>Complete rewrite of the app in Flutter.</p>
+      </description>
+    </release>
     <release version="0.4.11" date="2026-10-10">
-      <description></description>
+      <description>
+        <p>Last release of the legacy Electron-based 0.x series.</p>
+      </description>
     </release>
   </releases>
   <launchable type="desktop-id">io.github.qier222.YesPlayMusic.desktop</launchable>
