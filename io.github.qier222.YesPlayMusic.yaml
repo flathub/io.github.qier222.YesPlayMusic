@@ -1,33 +1,97 @@
 app-id: io.github.qier222.YesPlayMusic
-runtime: org.freedesktop.Platform
-runtime-version: '26.08'
-sdk: org.freedesktop.Sdk
-base: org.electronjs.Electron2.BaseApp
-base-version: '26.08'
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
 separate-locales: false
 rename-icon: yesplaymusic
+copy-icon: true
 rename-desktop-file: yesplaymusic.desktop
 command: yesplaymusic
 finish-args:
   - --share=ipc
-  - --socket=x11
+  - --socket=wayland
+  - --socket=fallback-x11
   - --socket=pulseaudio
+  - --filesystem=xdg-run/pipewire-0:ro
   - --device=dri
   - --share=network
   - --talk-name=org.freedesktop.Notifications
-  - --talk-name=org.kde.StatusNotifierWatcher
   - --own-name=org.mpris.MediaPlayer2.yesplaymusic
 cleanup:
-  - '*.a'
-  - '*.la'
   - /include
   - /lib/cmake
   - /lib/pkgconfig
   - /man
   - /share/man
   - /share/gtk-doc
+  - '*.la'
+  - '*.a'
 
 modules:
+  - name: ffmpeg
+    cleanup:
+      - /share/ffmpeg/examples
+    config-opts:
+      - --enable-shared
+      - --disable-static
+      - --enable-gnutls
+      - --enable-gpl
+      - --disable-doc
+      - --disable-programs
+      - --disable-encoders
+      - --disable-muxers
+      - --enable-encoder=png
+      - --enable-encoder=libjxl
+      - --enable-libdav1d
+      - --enable-libjxl
+    sources:
+      - type: archive
+        url: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+        sha256: 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+        x-checker-data:
+          type: anitya
+          project-id: 5405
+          stable-only: true
+          url-template: https://ffmpeg.org/releases/ffmpeg-$version.tar.xz
+          is-important: true
+
+  - name: libplacebo
+    buildsystem: meson
+    sources:
+      - type: git
+        url: https://github.com/haasn/libplacebo.git
+        tag: v7.387.0
+        commit: 275f7dea27924cdd34ab2e6c20e448b6bc4fab65
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
+
+  - name: mpv
+    buildsystem: meson
+    config-opts:
+      - -Dlibmpv=true
+      - -Dbuild-date=false
+      - -Dalsa=disabled
+      - -Dlua=disabled
+      - -Djavascript=disabled
+    cleanup:
+      - /share/applications
+      - /share/bash-completion
+      - /share/doc
+      - /share/icons
+      - /share/zsh
+      - /etc
+    sources:
+      - type: archive
+        url: https://github.com/mpv-player/mpv/archive/v0.42.0.tar.gz
+        sha256: bcfebbfa2b65a6d88dc97ea18117831072373e38b5785a2afb874ed4df5070dd
+        x-checker-data:
+          type: anitya
+          project-id: 5348
+          stable-only: true
+          url-template: https://github.com/mpv-player/mpv/archive/v$version.tar.gz
+          is-important: true
+
   - name: yt-dlp
     no-autogen: true
     no-make-install: true
@@ -50,46 +114,41 @@ modules:
     build-options:
       no-debuginfo: true
     build-commands:
-      - bsdtar --to-stdout -xf yesplaymusic.deb data.* | bsdtar -xf -
-      - cp -a opt/YesPlayMusic $FLATPAK_DEST/
-      - rm -r usr/share/doc
-      - rm -r usr/share/icons/hicolor/1024x1024
-      - cp -a usr/share $FLATPAK_DEST/
-      - desktop-file-edit --set-key="Exec" --set-value="yesplaymusic %U" $FLATPAK_DEST/share/applications/*.desktop
-      - desktop-file-edit --set-key="Categories" --set-value="AudioVideo" $FLATPAK_DEST/share/applications/*.desktop
+      - install -dm755 /app/yesplaymusic
+      - cp -a YesPlayMusic-*-linux-*/. /app/yesplaymusic/
+      - chmod 755 /app/yesplaymusic/yesplaymusic /app/yesplaymusic/yesplaymusic-web-sign-in
+      - install -Dm644 /app/yesplaymusic/yesplaymusic.desktop -t /app/share/applications
+      - install -Dm644 /app/yesplaymusic/yesplaymusic.png -t /app/share/icons/hicolor/512x512/apps
+      - desktop-file-edit --set-key="Exec" --set-value="yesplaymusic %U" /app/share/applications/yesplaymusic.desktop
       - install -Dm644 io.github.qier222.YesPlayMusic.metainfo.xml -t /app/share/metainfo
       - install -Dm755 yesplaymusic.sh /app/bin/yesplaymusic
     sources:
-      - type: file
-        dest-filename: yesplaymusic.deb
-        only-arches:
-          - aarch64
-        url: https://github.com/qier222/YesPlayMusic/releases/download/v0.4.11/yesplaymusic_0.4.11_arm64.deb
-        sha256: e956e2fa8fa2ecc12441e3718fab4d08db3b33efbdf95a475d00fe8cd852ed42
-        x-checker-data:
-          type: json
-          url: https://api.github.com/repos/qier222/YesPlayMusic/releases/latest
-          version-query: .tag_name | sub("^v"; "")
-          url-query: >-
-            .assets[] | select(.name | test("yesplaymusic_" + $version + "_arm64.deb"))
-            |
-            .browser_download_url
-
-      - type: file
-        dest-filename: yesplaymusic.deb
+      - type: archive
         only-arches:
           - x86_64
-        url: https://github.com/qier222/YesPlayMusic/releases/download/v0.4.11/yesplaymusic_0.4.11_amd64.deb
-        sha256: 17a39a83ba5d799cbd517c2c182994cdb9b254cfba92fd10dbfb27cdcf421714
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.1.0/YesPlayMusic-3.1.0-linux-x64.tar.gz
+        sha256: 32c4995e5c549b2ccd88d7518b0561e4c5cce1e3547843e51b148244e898d729
         x-checker-data:
           is-main-source: true
           type: json
           url: https://api.github.com/repos/qier222/YesPlayMusic/releases/latest
           version-query: .tag_name | sub("^v"; "")
           url-query: >-
-            .assets[] | select(.name | test("yesplaymusic_" + $version + "_amd64.deb"))
-            |
-            .browser_download_url
+            .assets[] | select(.name | test("YesPlayMusic-" + $version + "-linux-x64.tar.gz"))
+            | .browser_download_url
+
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.1.0/YesPlayMusic-3.1.0-linux-arm64.tar.gz
+        sha256: e575fc31927645deeabeeda9309a7d929eb5cca3524fc9f883be93f1fbb086e4
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/qier222/YesPlayMusic/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: >-
+            .assets[] | select(.name | test("YesPlayMusic-" + $version + "-linux-arm64.tar.gz"))
+            | .browser_download_url
 
       - type: file
         path: io.github.qier222.YesPlayMusic.metainfo.xml
@@ -97,5 +156,4 @@ modules:
       - type: script
         dest-filename: yesplaymusic.sh
         commands:
-          - export TMPDIR=$XDG_RUNTIME_DIR/app/$FLATPAK_ID
-          - exec zypak-wrapper.sh /app/YesPlayMusic/yesplaymusic "$@"
+          - exec /app/yesplaymusic/yesplaymusic "$@"
