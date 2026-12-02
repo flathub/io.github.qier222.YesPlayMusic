@@ -1,7 +1,7 @@
 app-id: io.github.qier222.YesPlayMusic
-runtime: org.gnome.Platform
-runtime-version: '51'
-sdk: org.gnome.Sdk
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
 separate-locales: false
 rename-icon: yesplaymusic
 copy-icon: true
@@ -15,7 +15,6 @@ finish-args:
   - --filesystem=xdg-run/pipewire-0:ro
   - --device=dri
   - --share=network
-  - --talk-name=org.freedesktop.Notifications
   - --own-name=org.mpris.MediaPlayer2.yesplaymusic
 cleanup:
   - /include
@@ -28,33 +27,6 @@ cleanup:
   - '*.a'
 
 modules:
-  - name: ffmpeg
-    cleanup:
-      - /share/ffmpeg/examples
-    config-opts:
-      - --enable-shared
-      - --disable-static
-      - --enable-gnutls
-      - --enable-gpl
-      - --disable-doc
-      - --disable-programs
-      - --disable-encoders
-      - --disable-muxers
-      - --enable-encoder=png
-      - --enable-encoder=libjxl
-      - --enable-libdav1d
-      - --enable-libjxl
-    sources:
-      - type: archive
-        url: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
-        sha256: 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
-        x-checker-data:
-          type: anitya
-          project-id: 5405
-          stable-only: true
-          url-template: https://ffmpeg.org/releases/ffmpeg-$version.tar.xz
-          is-important: true
-
   - name: libplacebo
     buildsystem: meson
     sources:
@@ -132,13 +104,13 @@ modules:
       no-debuginfo: true
     build-commands:
       - install -dm755 /app/yesplaymusic
-      - cp -a yesplaymusic yesplaymusic-web-sign-in lib data /app/yesplaymusic/
-      - chmod 755 /app/yesplaymusic/yesplaymusic /app/yesplaymusic/yesplaymusic-web-sign-in
+      - cp -a lib data /app/yesplaymusic/
+      - install -Dm755 yesplaymusic -t /app/bin
+      - install -Dm755 yesplaymusic-web-sign-in -t /app/yesplaymusic/bin
       - install -Dm644 yesplaymusic.desktop -t /app/share/applications
       - install -Dm644 yesplaymusic.png -t /app/share/icons/hicolor/512x512/apps
       - desktop-file-edit --set-key="Exec" --set-value="yesplaymusic %U" /app/share/applications/yesplaymusic.desktop
       - install -Dm644 io.github.qier222.YesPlayMusic.metainfo.xml -t /app/share/metainfo
-      - install -Dm755 yesplaymusic.sh /app/bin/yesplaymusic
     sources:
       - type: archive
         only-arches:
@@ -169,8 +141,3 @@ modules:
 
       - type: file
         path: io.github.qier222.YesPlayMusic.metainfo.xml
-
-      - type: script
-        dest-filename: yesplaymusic.sh
-        commands:
-          - exec /app/yesplaymusic/yesplaymusic "$@"
