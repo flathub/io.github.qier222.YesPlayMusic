@@ -1,0 +1,102 @@
+name: Update YesPlayMusic
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_version:
+        description: "YesPlayMusic version to update to (leave empty for latest)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout flatpak-flutter
+        uses: actions/checkout@v4
+        with:
+          repository: TheAppgineer/flatpak-flutter
+          path: flatpak-flutter
+
+      - name: Checkout io.github.qier222.YesPlayMusic
+        uses: actions/checkout@v4
+        with:
+          path: flatpak-flutter/io.github.qier222.YesPlayMusic
+          submodules: recursive
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.x"
+
+      - name: Install dependencies
+        run: |
+          sudo add-apt-repository -y ppa:flatpak/stable
+          sudo apt-get update -q
+          sudo apt-get install -y flatpak flatpak-builder ca-certificates software-properties-common
+          flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install flathub org.flathub.flatpak-external-data-checker org.gnome.Platform//51 org.gnome.Sdk//51 org.freedesktop.Sdk.Extension.llvm23//26.08 -y
+          pip install packaging pyyaml tomlkit
+
+      - name: Install flatpak-go-mod
+        run: go install github.com/dennwc/flatpak-go-mod@latest
+
+      - name: Fetch YesPlayMusic version
+        id: version
+        run: |
+          if [ -n "${{ github.event.inputs.target_version }}" ]; then
+            YESPLAYMUSIC_VERSION="${{ github.event.inputs.target_version }}"
+          else
+            YESPLAYMUSIC_VERSION=$(git ls-remote --tags https://github.com/qier222/YesPlayMusic.git | grep -E "refs/tags/v[0-9.]+$" | tail -1 | sed 's|.*refs/tags/||')
+          fi
+          echo "Version: $YESPLAYMUSIC_VERSION"
+          echo "version=$YESPLAYMUSIC_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Clone YesPlayMusic repository
+        working-directory: flatpak-flutter/io.github.qier222.YesPlayMusic
+        run: git clone https://github.com/qier222/YesPlayMusic.git -b ${{ steps.version.outputs.version }}
+
+      - name: Update submodules
+        working-directory: flatpak-flutter/io.github.qier222.YesPlayMusic
+        run: git submodule update --remote
+
+      - name: Update flatpak manifest
+        working-directory: flatpak-flutter/io.github.qier222.YesPlayMusic
+        run: |
+          flatpak run org.flathub.flatpak-external-data-checker flatpak-flutter.yaml --edit
+          rm -r generated/
+
+      - name: Regenerate pub source
+        working-directory: flatpak-flutter/io.github.qier222.YesPlayMusic
+        run: |
+          python3 ../flatpak-flutter.py flatpak-flutter.yaml --app-pubspec=ui/flutter
+
+      - name: Configure Git
+        working-directory: flatpak-flutter/io.github.qier222.YesPlayMusic
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          path: flatpak-flutter/io.github.qier222.YesPlayMusic
+          commit-message: "Update YesPlayMusic to ${{ steps.version.outputs.version }}"
+          title: "Update YesPlayMusic to ${{ steps.version.outputs.version }}"
+          body: |
+            This PR updates YesPlayMusic to version ${{ steps.version.outputs.version }}.
+
+            Changes:
+            - Updated to YesPlayMusic ${{ steps.version.outputs.version }}
+            - Updated submodules
+            - Regenerated pub source
+
+            🤖 This PR was created automatically by GitHub Actions.
+          branch: update-YesPlayMusic-${{ steps.version.outputs.version }}
+          delete-branch: true
