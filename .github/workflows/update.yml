@@ -74,7 +74,7 @@ jobs:
       - name: Regenerate pub source
         working-directory: flatpak-flutter/io.github.qier222.YesPlayMusic
         run: |
-          python3 ../flatpak-flutter.py flatpak-flutter.yaml --app-pubspec=ui/flutter
+          python3 ../flatpak-flutter.py flatpak-flutter.yaml
 
       - name: Configure Git
         working-directory: flatpak-flutter/io.github.qier222.YesPlayMusic
