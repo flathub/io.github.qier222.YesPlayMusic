@@ -16,7 +16,7 @@
   </recommends>
   <description>
     <p>YesPlayMusic is a desktop music player with a plugin system. Online sources such as NetEase CloudMusic are provided by plugins; it also plays your local music library with gapless playback, volume normalization, an equalizer, synced lyrics and system media-key integration (MPRIS).</p>
-    <p xml:lang="zh_CN">YesPlayMusic 是一款带有插件系统的桌面音乐播放器。网易云音乐等在线音源由插件提供；它还能播放你的本地音乐库，支持无缝播放、音量标准化、均衡器、同步歌词以及系统媒体键集成（MPRIS）。/p>
+    <p xml:lang="zh_CN">YesPlayMusic 是一款带有插件系统的桌面音乐播放器。网易云音乐等在线音源由插件提供；它还能播放你的本地音乐库，支持无缝播放、音量标准化、均衡器、同步歌词以及系统媒体键集成（MPRIS）。</p>
   </description>
   <url type="homepage">https://github.com/qier222/YesPlayMusic</url>
   <url type="bugtracker">https://github.com/qier222/YesPlayMusic/issues</url>
