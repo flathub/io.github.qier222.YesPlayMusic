@@ -7,24 +7,49 @@
     <name>qier222</name>
   </developer>
   <name>YesPlayMusic</name>
-  <summary>A good-looking desktop music player, with music sources provided by plugins</summary>
-  <summary xml:lang="zh_CN">高颜值的桌面音乐播放器，音乐源由插件提供</summary>
+  <summary>All your music, in one refined player</summary>
+  <summary xml:lang="zh_CN">装下你的全部音乐，一款精心打磨的播放器</summary>
+  <branding>
+    <color type="primary" scheme_preference="light">#000000</color>
+    <color type="primary" scheme_preference="dark">#000000</color>
+  </branding>
   <recommends>
     <control>pointing</control>
     <control>keyboard</control>
     <control>touch</control>
   </recommends>
   <description>
-    <p>YesPlayMusic is a desktop music player with a plugin system. Online sources such as NetEase CloudMusic are provided by plugins; it also plays your local music library with gapless playback, volume normalization, an equalizer, synced lyrics and system media-key integration (MPRIS).</p>
-    <p xml:lang="zh_CN">YesPlayMusic 是一款带有插件系统的桌面音乐播放器。网易云音乐等在线音源由插件提供；它还能播放你的本地音乐库，支持无缝播放、音量标准化、均衡器、同步歌词以及系统媒体键集成（MPRIS）。</p>
+    <p>An open-source desktop music player for macOS, Windows, and Linux — with plugin support. It plays your local music library out of the box, and plugins add sources such as Jellyfin and Navidrome: each source powers Home, Search, albums and playlists.</p>
+    <p xml:lang="zh_CN">开源桌面音乐播放器，适用于 macOS、Windows 与 Linux，支持插件扩展。开箱即可播放本地音乐库；通过插件接入 Jellyfin、Navidrome 等音源，每个音源驱动首页、搜索、专辑与歌单。</p>
+    <p>Enjoy gapless playback, volume normalization and a 10-band equalizer. Browse your albums lined up like records on a shelf, or drag through them in Coverflow. Synced lyrics, media keys, lock-screen controls and MPRIS integration make it feel right at home on your desktop.</p>
+    <p xml:lang="zh_CN">支持无缝播放、音量标准化与 10 段均衡器。专辑可以像唱片一样在架上排列，也可以用 Coverflow 滑动浏览。同步歌词、媒体键、锁屏控制与 MPRIS 集成，让它在桌面上如鱼得水。</p>
+    <p>YesPlayMusic is built with Flutter — a real native app, not a website in a wrapper. It is free and open source (GPL-3.0). Plugins are sandboxed: each one can only reach the websites named in its manifest, and running local programs always needs your approval.</p>
+    <p xml:lang="zh_CN">YesPlayMusic 基于 Flutter 构建——真正的原生应用，而非套壳网页。它是自由开源软件（GPL-3.0）。插件在沙箱中运行：只能访问清单中声明的网站，运行本地程序必须经你批准。</p>
   </description>
-  <url type="homepage">https://github.com/qier222/YesPlayMusic</url>
+  <keywords>
+    <keyword>music</keyword>
+    <keyword>player</keyword>
+    <keyword>jellyfin</keyword>
+    <keyword>navidrome</keyword>
+    <keyword>lyrics</keyword>
+    <keyword xml:lang="zh_CN">音乐</keyword>
+    <keyword xml:lang="zh_CN">播放器</keyword>
+    <keyword xml:lang="zh_CN">歌词</keyword>
+  </keywords>
+  <url type="homepage">https://yesplaymusic.0xtangerine.com</url>
   <url type="bugtracker">https://github.com/qier222/YesPlayMusic/issues</url>
+  <url type="vcs-browser">https://github.com/qier222/YesPlayMusic</url>
+  <url type="contribute">https://github.com/qier222/YesPlayMusic</url>
   <screenshots>
     <screenshot type="default">
       <caption>Library</caption>
       <caption xml:lang="zh_CN">音乐库</caption>
       <image>https://raw.githubusercontent.com/qier222/YesPlayMusic/main/docs/screenshots/en/library_bcb62.webp</image>
+    </screenshot>
+    <screenshot>
+      <caption>Home</caption>
+      <caption xml:lang="zh_CN">首页</caption>
+      <image>https://raw.githubusercontent.com/qier222/YesPlayMusic/main/docs/screenshots/en/home_1ae93.webp</image>
     </screenshot>
     <screenshot>
       <caption>Now playing with lyrics</caption>
@@ -35,6 +60,11 @@
       <caption>Album</caption>
       <caption xml:lang="zh_CN">专辑</caption>
       <image>https://raw.githubusercontent.com/qier222/YesPlayMusic/main/docs/screenshots/en/album_e416f.webp</image>
+    </screenshot>
+    <screenshot>
+      <caption>Coverflow</caption>
+      <caption xml:lang="zh_CN">Coverflow</caption>
+      <image>https://raw.githubusercontent.com/qier222/YesPlayMusic/main/docs/screenshots/en/coverflow_1d44c.webp</image>
     </screenshot>
   </screenshots>
   <releases>
