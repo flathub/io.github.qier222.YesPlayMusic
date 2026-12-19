@@ -1,0 +1,39 @@
+From 7a8d39caddf02682bee59ea74c0f2df65085e892 Mon Sep 17 00:00:00 2001
+From: pugaizai <i@pugai.life>
+Date: Sun, 20 Dec 2026 20:27:09 +0800
+Subject: [PATCH] rename mpris dbus name
+
+---
+ mygo/internal/platform/mpris.go | 2 +-
+ mygo/mpris_linux.go             | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/mygo/internal/platform/mpris.go b/mygo/internal/platform/mpris.go
+index f9dc89c7..91f8d11b 100644
+--- a/mygo/internal/platform/mpris.go
++++ b/mygo/internal/platform/mpris.go
+@@ -12,7 +12,7 @@ import (
+ 
+ // MPRISBusName is the name the Flutter version owns, which desktops and
+ // scripts look the player up by.
+-const MPRISBusName = "org.mpris.MediaPlayer2.YesPlayMusic"
++const MPRISBusName = "org.mpris.MediaPlayer2.io.github.qier222.YesPlayMusic"
+ 
+ const (
+ 	mprisPath   = dbus.ObjectPath("/org/mpris/MediaPlayer2")
+diff --git a/mygo/mpris_linux.go b/mygo/mpris_linux.go
+index 92826b85..2a677910 100644
+--- a/mygo/mpris_linux.go
++++ b/mygo/mpris_linux.go
+@@ -19,7 +19,7 @@ import (
+ 
+ // Linux serves MPRIS itself, as the Flutter version's runner does: mygo
+ // owns a name of each instance (org.mpris.MediaPlayer2.<app>.instance<pid>),
+-// where desktops and scripts look for org.mpris.MediaPlayer2.YesPlayMusic.
++// where desktops and scripts look for org.mpris.MediaPlayer2.io.github.qier222.YesPlayMusic.
+ func init() {
+ 	m := &mprisMedia{}
+ 	nowPlaying = m
+-- 
+2.56.1
+
