@@ -237,8 +237,8 @@ modules:
         sources:
           - type: git
             url: https://github.com/yt-dlp/yt-dlp.git
-            tag: 2026.11.23
-            commit: 6f73a8d1664a58cdef8c25f01ffb5ab9cf730408
+            tag: 2026.12.12
+            commit: 86991dfea6bcfd83eb25c29579026f60460aed13
             x-checker-data:
               type: git
               tag-pattern: ^([\d.]+)$
@@ -323,8 +323,8 @@ modules:
             sources:
               - type: git
                 url: https://github.com/vcrhonek/hwdata.git
-                tag: v0.413
-                commit: 1cf7032160ad57e2eaad36c4f23eede1edd8203b
+                tag: v0.414
+                commit: bd71208464bc968670687bfd0fa1b70eaa833dae
                 x-checker-data:
                   type: git
                   tag-pattern: ^v([\d.]+)$
@@ -361,31 +361,31 @@ modules:
             sources:
               - type: git
                 url: https://github.com/google/shaderc.git
-                tag: v2026.4
-                commit: b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc
+                tag: v2026.5
+                commit: a990be083b48bd2357fe0c2db553ca92ac125494
                 x-checker-data:
                   type: git
                   tag-pattern: ^v(\d{4}\.\d{1,2})$
               - type: git
                 url: https://github.com/KhronosGroup/SPIRV-Headers.git
-                tag: vulkan-sdk-1.4.363.0
-                commit: 496543121ce6419f23d6fa5d7194ba66c36212d2
+                tag: vulkan-sdk-1.4.370.0
+                commit: fb1379425b16e58dcbdda7be0f8604a7f5cdce78
                 dest: third_party/spirv-headers
                 x-checker-data:
                   type: git
                   tag-pattern: ^vulkan-sdk-([\d.]+)$
               - type: git
                 url: https://github.com/KhronosGroup/SPIRV-Tools.git
-                tag: vulkan-sdk-1.4.363.0
-                commit: ef96ed763b43b59b33b31b362f09a02b729fa1c9
+                tag: vulkan-sdk-1.4.370.0
+                commit: 340b4c41f92610d914abbf3754ba2354856a580f
                 dest: third_party/spirv-tools
                 x-checker-data:
                   type: git
                   tag-pattern: ^vulkan-sdk-([\d.]+)$
               - type: git
                 url: https://github.com/KhronosGroup/glslang.git
-                tag: vulkan-sdk-1.4.363.0
-                commit: e1b562a8bed273a02f30b59b66a5d499793cede5
+                tag: vulkan-sdk-1.4.370.0
+                commit: d1af4663be4afac702c852479b233a93272165b9
                 dest: third_party/glslang
                 x-checker-data:
                   type: git
